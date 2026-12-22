@@ -9,8 +9,12 @@ next to this file and writes ./PREDICTED.json — or /output when that
 directory exists.
 
 The copy is validated first (valid JSON, non-empty handle, receipt
-signature present) and written atomically (temp file + os.replace),
-so repeated runs produce byte-identical output.
+signature present) and written atomically (temp file, fsync, then
+os.replace), so repeated runs produce byte-identical output.
+
+With ``--check`` the source PREDICTED.json is only validated (valid
+JSON, non-empty handle, receipt signature present) and a handle
+summary is printed; nothing is copied.
 
 Python 3.13, standard library only.
 """
@@ -71,6 +75,8 @@ def atomic_write(destination: Path, data: bytes) -> None:
         with os.fdopen(fd, "wb") as tmp:
             tmp.write(data)
             tmp.flush()
+            # fsync the temp file before the atomic rename so the
+            # destination never points at unflushed bytes.
             os.fsync(tmp.fileno())
         os.replace(tmp_name, destination)
     except BaseException:
@@ -81,10 +87,17 @@ def atomic_write(destination: Path, data: bytes) -> None:
         raise
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    args = sys.argv[1:] if argv is None else argv
+    if args not in ([], ["--check"]):
+        raise fail("usage: main.py [--check]")
     source = find_source()
     data = source.read_bytes()
     validate(data)
+    handle = json.loads(data.decode("utf-8"))["handle"]
+    if args == ["--check"]:
+        print(f"PREDICTED.json check ok: handle={handle} source={source}")
+        return 0
     destination = find_destination(source)
     if destination.resolve() == source.resolve():
         # Local fallback where source and destination are the same file:
@@ -93,7 +106,6 @@ def main() -> int:
         atomic_write(destination, data)
     else:
         atomic_write(destination, data)
-    handle = json.loads(data.decode("utf-8"))["handle"]
     print(f"PREDICTED.json ok: handle={handle} -> {destination}")
     return 0
 
