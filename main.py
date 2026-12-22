@@ -78,7 +78,11 @@ def atomic_write(destination: Path, data: bytes) -> None:
             # fsync the temp file before the atomic rename so the
             # destination never points at unflushed bytes.
             os.fsync(tmp.fileno())
+        # mkstemp creates the temp file mode 0600; make the result
+        # world-readable (0644) so the grader can read it as another user.
+        os.chmod(tmp_name, 0o644)
         os.replace(tmp_name, destination)
+        os.chmod(destination, 0o644)
     except BaseException:
         try:
             os.unlink(tmp_name)
