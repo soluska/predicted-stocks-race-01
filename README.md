@@ -1,8 +1,8 @@
 # Northstar Equity Momentum
 
 [![make.fun · predicted-stocks-race-01](https://make.fun/badge/predicted-stocks-race-01.svg)](https://make.fun/bounty/predicted-stocks-race-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-stocks-race-01)
-[![rank](https://make.fun/badge/predicted-stocks-race-01/rank.svg?repo=soluska/predicted-stocks-race-01)](https://make.fun/bounty/predicted-stocks-race-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-stocks-race-01)
-[![reward](https://make.fun/badge/predicted-stocks-race-01/reward.svg?repo=soluska/predicted-stocks-race-01)](https://make.fun/bounty/predicted-stocks-race-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-stocks-race-01)
+[![rank](https://make.fun/badge/predicted-stocks-race-01/soluska/predicted-stocks-race-01/rank.svg)](https://make.fun/bounty/predicted-stocks-race-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=predicted-stocks-race-01)
+[![reward](https://make.fun/badge/predicted-stocks-race-01/soluska/predicted-stocks-race-01/reward.svg)](https://make.fun/bounty/predicted-stocks-race-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-stocks-race-01)
 
 Entry for the make.fun bounty **predicted-stocks-race-01** — a paper-trading
 US equities agent on [predicted.gg](https://predicted.gg).
